@@ -1,0 +1,22 @@
+apiVersion: argocd-image-updater.argoproj.io/v1alpha1
+kind: ImageUpdater
+metadata:
+  name: nginx-hydrator-updater
+  namespace: argocd
+spec:
+  namespace: argocd
+  writeBackConfig:
+    method: "git"
+    gitConfig:
+      writeBackTarget: "helmvalues:./values.yaml"
+  applicationRefs:
+    - namePattern: "nginx-hydrator"
+      images:
+        - alias: "nginx"
+          imageName: "docker.io/library/nginx:1.25.0"
+          commonUpdateSettings:
+            updateStrategy: "semver"
+          manifestTargets:
+            helm:
+              name: "image.name"
+              tag: "image.tag"

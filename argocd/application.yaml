@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nginx-hydrator
+  namespace: argocd
+spec:
+  project: default
+  sourceHydrator:
+    drySource:
+      repoURL: https://github.com/julianderks/argo-image-updater-kube-live.git
+      path: .
+      targetRevision: main
+    syncSource:
+      targetBranch: main
+      path: .hydrated
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
